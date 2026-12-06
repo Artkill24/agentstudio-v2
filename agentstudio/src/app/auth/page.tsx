@@ -1,7 +1,7 @@
 'use client'
 
-import { useState } from 'react'
-import { supabase } from '@/lib/supabase'
+import { useEffect, useState } from 'react'
+import { supabase, LOGIN_REQUIRED } from '@/lib/supabase'
 import { useRouter } from 'next/navigation'
 import { Sparkles } from 'lucide-react'
 
@@ -12,6 +12,10 @@ export default function AuthPage() {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
   const router = useRouter()
+
+  useEffect(() => {
+    if (!LOGIN_REQUIRED) router.replace('/dashboard')
+  }, [router])
 
   const handleEmailAuth = async (e: React.FormEvent) => {
     e.preventDefault()

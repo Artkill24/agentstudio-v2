@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import { Users, Plus, Settings, Crown, Shield, User, Mail, MoreHorizontal, X } from 'lucide-react'
-import { supabase } from '@/lib/supabase'
+import { supabase, ensureSession } from '@/lib/supabase'
 import { User as SupabaseUser } from '@supabase/supabase-js'
 
 interface TeamMember {
@@ -39,7 +39,7 @@ export default function TeamsPage() {
 
   useEffect(() => {
     const initTeams = async () => {
-      const { data: { user } } = await supabase.auth.getUser()
+      const user = (await ensureSession())?.user
       if (!user) {
         router.push('/auth')
         return
