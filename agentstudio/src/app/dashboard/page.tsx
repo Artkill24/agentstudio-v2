@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { Sparkles, LogOut, Settings, ChevronDown, ChevronUp } from 'lucide-react'
-import { supabase } from '@/lib/supabase'
+import { supabase, ensureSession } from '@/lib/supabase'
 import { User } from '@supabase/supabase-js'
 import AssistantAgent from '@/components/AssistantAgent'
 import SettingsModal from '@/components/SettingsModal'
@@ -20,7 +20,7 @@ export default function Dashboard() {
 
   useEffect(() => {
     const initDashboard = async () => {
-      const { data: { user } } = await supabase.auth.getUser()
+      const user = (await ensureSession())?.user
       if (!user) {
         router.push('/auth')
         return
@@ -110,6 +110,7 @@ export default function Dashboard() {
               >
                 <Settings className="h-4 w-4" />
               </button>
+              {!user?.is_anonymous && (
               <button
                 onClick={handleSignOut}
                 className="flex items-center gap-2 bg-gray-700 hover:bg-gray-600 text-white px-4 py-2 rounded-lg text-sm transition-colors"
@@ -117,6 +118,7 @@ export default function Dashboard() {
                 <LogOut className="h-4 w-4" />
                 <span className="hidden sm:inline">Logout</span>
               </button>
+              )}
             </div>
           </div>
         </div>

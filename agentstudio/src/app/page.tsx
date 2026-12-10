@@ -42,8 +42,8 @@ export default function Home() {
             <a href="/pricing" className="text-sm font-medium text-gray-300 hover:text-white transition-colors">
               Prezzi
             </a>
-            <a href="/auth" className="text-sm font-semibold text-white hover:text-purple-300 transition-colors">
-              Accedi
+            <a href="/dashboard" className="text-sm font-semibold text-white hover:text-purple-300 transition-colors">
+              Apri app
             </a>
           </div>
         </div>
@@ -58,7 +58,7 @@ export default function Home() {
             Trasforma il tuo studio con agenti AI che lavorano 24/7
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a href="/auth" className="inline-flex items-center justify-center rounded-lg bg-gradient-to-r from-purple-600 to-pink-600 px-8 py-4 text-lg font-semibold text-white shadow-lg hover:from-purple-700 hover:to-pink-700 transition-all">
+            <a href="/dashboard" className="inline-flex items-center justify-center rounded-lg bg-gradient-to-r from-purple-600 to-pink-600 px-8 py-4 text-lg font-semibold text-white shadow-lg hover:from-purple-700 hover:to-pink-700 transition-all">
               <Sparkles className="mr-2 h-5 w-5" />
               Prova Gratis 14 Giorni
             </a>
@@ -105,7 +105,7 @@ export default function Home() {
           <p className="text-xl text-gray-300 mb-10">
             Nessuna carta richiesta
           </p>
-          <a href="/auth" className="inline-flex items-center justify-center bg-gradient-to-r from-purple-600 to-pink-600 text-white px-10 py-4 rounded-lg font-semibold text-lg hover:from-purple-700 hover:to-pink-700 transition-all shadow-lg">
+          <a href="/dashboard" className="inline-flex items-center justify-center bg-gradient-to-r from-purple-600 to-pink-600 text-white px-10 py-4 rounded-lg font-semibold text-lg hover:from-purple-700 hover:to-pink-700 transition-all shadow-lg">
             Inizia Gratis
           </a>
         </div>
